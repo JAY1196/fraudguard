@@ -203,4 +203,4 @@ The F1-C implementation was verified as part of a full regression run with:
 
 F1-C provides durable risk-decision persistence and query access. It does not add Kafka ingestion or a machine-learning fraud classifier.
 
-Kafka integration remains planned for F1-D.
+Kafka integration remains future work and is outside the scope of F1-D k6 performance benchmarking.
