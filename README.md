@@ -262,7 +262,7 @@ FraudGuard combines deterministic stateless rules with Redis-backed stateful fra
 - **F1-A (Implemented):** In-memory rule execution with stateless rules (`HighAmountRule`, `UnusualHoursHighAmountRule`).
 - **F1-B (Implemented):** Redis-backed sliding-window velocity detection and stateful amount-spike detection, using atomic Lua scripts, event-ID deduplication, and TTL-based cleanup.
 - **F1-C (Implemented):** PostgreSQL decision persistence, Flyway migrations, SHA-256 request-hash idempotency, API-key authentication, and cursor-based decisions pagination.
-- **F1-D (Planned):** k6-based latency and throughput benchmarking of the risk-evaluation API.
+- **F1-D (Implemented):** k6-based latency and throughput benchmarking of the risk-evaluation API, with replay and payload-mismatch smoke coverage and saved benchmark evidence.
 
 See [F1-C Implementation](docs/F1-C.md) for PostgreSQL persistence, idempotency, authentication, pagination, configuration, and API examples.
 

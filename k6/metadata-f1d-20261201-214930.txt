@@ -1,0 +1,24 @@
+FRAUDGUARD F1-D BENCHMARK METADATA
+Run ID: f1d-20261201-214930
+Timestamp: 2026-12-01T21:53:41.0529137+05:30
+Base URL: http://127.0.0.1:8082
+OS: Microsoft Windows NT 10.0.26300.0
+
+--- GIT ---
+Branch: feature/f1d-k6-latency
+Commit: a48cecd2f531e3f498fe44484f93de7a7fa673a1
+
+--- JAVA ---
+Java version: 21.0.11 (2026-04-21 LTS)
+Java Runtime Environment: 21.0.11+9-LTS-211
+Java HotSpot 64-Bit Server VM: 21.0.11+9-LTS-211
+
+--- K6 ---
+k6.exe v2.2.0 (commit/00a9a1b7f5, go1.26.5, windows/amd64)
+
+--- DOCKER ---
+Client=29.9.3 Server=29.9.3
+
+--- DOCKER COMPOSE SERVICES ---
+fraudguard-postgres | postgres:17-alpine | healthy | 127.0.0.1:5433->5432/tcp
+fraudguard-redis | redis:7-alpine | healthy | 127.0.0.1:6381->6379/tcp

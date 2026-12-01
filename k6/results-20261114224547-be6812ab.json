@@ -1,0 +1,263 @@
+{
+    "root_group": {
+        "checks": {
+            "warmup: expected HTTP 200": {
+                "fails": 0,
+                "name": "warmup: expected HTTP 200",
+                "path": "::warmup: expected HTTP 200",
+                "id": "dfae1fb0231a027ffc40e1928971d0f0",
+                "passes": 6913
+            },
+            "warmup: response event ID matches": {
+                "id": "49b80453288cf5989d511362aa956664",
+                "passes": 6913,
+                "fails": 0,
+                "name": "warmup: response event ID matches",
+                "path": "::warmup: response event ID matches"
+            },
+            "measured: expected HTTP 200": {
+                "path": "::measured: expected HTTP 200",
+                "id": "2975849d8e9caecff0218454ac1efcab",
+                "passes": 56519,
+                "fails": 0,
+                "name": "measured: expected HTTP 200"
+            },
+            "measured: response event ID matches": {
+                "id": "7f5b79cddf2cca89ac7763dc28e9bee7",
+                "passes": 45172,
+                "fails": 0,
+                "name": "measured: response event ID matches",
+                "path": "::measured: response event ID matches"
+            },
+            "measured: replay returns identical decision": {
+                "name": "measured: replay returns identical decision",
+                "path": "::measured: replay returns identical decision",
+                "id": "9e56e576698a98be8e747fc96f3f2b94",
+                "passes": 11347,
+                "fails": 0
+            },
+            "measured: expected HTTP 422": {
+                "fails": 0,
+                "name": "measured: expected HTTP 422",
+                "path": "::measured: expected HTTP 422",
+                "id": "fce82d22eb5009567ddde0e31c2a8dba",
+                "passes": 531
+            },
+            "changed payload returns mismatch response": {
+                "fails": 0,
+                "name": "changed payload returns mismatch response",
+                "path": "::changed payload returns mismatch response",
+                "id": "6e7400a355f3706ee8ac000002040f32",
+                "passes": 531
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {}
+    },
+    "metrics": {
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 63963,
+            "value": 0
+        },
+        "data_received": {
+            "count": 27683892,
+            "rate": 240659.84869196246
+        },
+        "http_req_failed{phase:measured}": {
+            "fails": 57050,
+            "passes": 0,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "measured_requests": {
+            "rate": 495.94343049295446,
+            "count": 57050
+        },
+        "duplicate_attempts": {
+            "count": 11347,
+            "rate": 98.64101850663548
+        },
+        "server_5xx": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "iteration_duration": {
+            "min": 2.5767,
+            "med": 18.6977,
+            "max": 104.7454,
+            "p(50)": 18.6977,
+            "p(90)": 38.8363,
+            "p(95)": 43.747589999999995,
+            "p(99)": 54.32245599999998,
+            "avg": 21.473922201897896
+        },
+        "expected_422": {
+            "count": 531,
+            "rate": 4.616055417909883
+        },
+        "http_req_sending": {
+            "max": 4.8674,
+            "p(50)": 0,
+            "p(90)": 0,
+            "p(95)": 0.5298,
+            "p(99)": 0.6494139999999992,
+            "avg": 0.038499615402654674,
+            "min": 0,
+            "med": 0
+        },
+        "http_req_blocked": {
+            "p(99)": 0.580651999999999,
+            "avg": 0.018093965261166616,
+            "min": 0,
+            "med": 0,
+            "max": 3.9993,
+            "p(50)": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "vus_max": {
+            "value": 25,
+            "min": 25,
+            "max": 25
+        },
+        "checks": {
+            "passes": 127926,
+            "fails": 0,
+            "thresholds": {
+                "rate==1.0": false
+            },
+            "value": 1
+        },
+        "measured_latency": {
+            "min": 2.1655,
+            "med": 19.48235,
+            "max": 104.7454,
+            "p(50)": 19.48235,
+            "p(90)": 38.84881,
+            "p(95)": 43.60926999999998,
+            "p(99)": 54.382673000000004,
+            "avg": 22.06953615775624,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "mismatch_attempts": {
+            "count": 531,
+            "rate": 4.616055417909883
+        },
+        "data_sent": {
+            "count": 31281948,
+            "rate": 271938.2402037198
+        },
+        "unexpected_4xx": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "vus": {
+            "value": 24,
+            "min": 5,
+            "max": 24
+        },
+        "http_req_receiving": {
+            "p(90)": 0.5607,
+            "p(95)": 0.6413,
+            "p(99)": 1.014,
+            "avg": 0.16260901302315492,
+            "min": 0,
+            "med": 0,
+            "max": 8.025,
+            "p(50)": 0
+        },
+        "warmup_unique_event_ids": {
+            "count": 6913,
+            "rate": 60.095651796630925
+        },
+        "http_req_connecting": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0.008910842205650141,
+            "min": 0,
+            "med": 0,
+            "max": 3.9993,
+            "p(50)": 0
+        },
+        "duplicate_assertion_failures": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "other_status": {
+            "rate": 0,
+            "count": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "iterations": {
+            "rate": 556.0390822895854,
+            "count": 63963
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(50)": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0
+        },
+        "http_reqs": {
+            "count": 63963,
+            "rate": 556.0390822895854
+        },
+        "http_req_waiting": {
+            "p(50)": 17.7741,
+            "p(90)": 37.7286,
+            "p(95)": 42.67453,
+            "p(99)": 53.23241799999998,
+            "avg": 20.60816377905975,
+            "min": 2.1655,
+            "med": 17.7741,
+            "max": 104.7454
+        },
+        "http_req_duration": {
+            "avg": 20.809272407485423,
+            "min": 2.1655,
+            "med": 17.9712,
+            "max": 104.7454,
+            "p(50)": 17.9712,
+            "p(90)": 37.94942000000001,
+            "p(95)": 42.892309999999995,
+            "p(99)": 53.424965999999905
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 20.809272407485423,
+            "min": 2.1655,
+            "med": 17.9712,
+            "max": 104.7454,
+            "p(50)": 17.9712,
+            "p(90)": 37.94942000000001,
+            "p(95)": 42.892309999999995,
+            "p(99)": 53.424965999999905
+        },
+        "measured_unique_event_ids": {
+            "count": 45172,
+            "rate": 392.6863565684091
+        }
+    }
+}
