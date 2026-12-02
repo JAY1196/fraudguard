@@ -297,16 +297,15 @@ All seven configured benchmark thresholds passed. The run recorded zero unexpect
 The run-specific summary is preserved at [`k6/results-f1d-wide-20261202-3cb0811c443c442295c1a9d6faffad94-summary.json`](k6/results-f1d-wide-20261202-3cb0811c443c442295c1a9d6faffad94-summary.json). These are local test-environment measurements, not production capacity guarantees. See [the full benchmark methodology and limitations](docs/BENCHMARK.md).
 
 ---
-## F1 Scope Decisions
+## Future Scope
 
-The initial design considered two additional fraud checks:
+The following fraud checks are potential future enhancements. They are not implemented in the current version and are not included in the active rule engine:
 
 - **New destination wallet with a high transaction amount**
 - **Rapid in-then-out movement of funds**
 
-These checks were deliberately excluded from the final F1 implementation scope. They are not implemented or included in the active rule engine. The completed F1 rule set consists of the four rules listed in the Fraud Rules Matrix.
+These are ideas for possible future development, not committed features or part of the current four-rule implementation.
 
----
 ## Scope
 
 FraudGuard currently uses configurable, deterministic rules to assign transaction risk scores and decisions. It does not currently implement machine-learning models, predictive analytics, or trained fraud-classification algorithms.
