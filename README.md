@@ -273,6 +273,8 @@ See [F1-C Implementation](docs/F1-C.md) for PostgreSQL persistence, idempotency,
 
 See [Rate-Limiting Algorithms](docs/ALGORITHMS.md) for algorithm comparisons, Redis command complexities, measured sorted-set memory usage, and the boundary-burst integration test.
 
+See [F1-D Performance Benchmark](docs/BENCHMARK.md) for k6 workload configuration, saved results, performance measurements, and benchmark limitations.
+
 ---
 
 ## F1 Scope Decisions
