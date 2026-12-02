@@ -44,6 +44,11 @@ All rules implement the `FraudRule` strategy interface and are configured throug
 | `HighAmountRule` | Transaction `amount_paise > 5,000,000` (₹50,000) | `50` | `HIGH_AMOUNT` | `fraudguard.rules.high-amount` |
 | `UnusualHoursHighAmountRule` | `amount_paise > 2,000,000` (₹20,000) between `23:00` and `05:00` in the configured timezone (`Asia/Kolkata`) | `40` | `UNUSUAL_HOURS_HIGH_AMOUNT` | `fraudguard.rules.unusual-hours` |
 
+| `VelocityRule` | More than `5` transactions by the actor wallet within a `300`-second sliding window | 40 | `VELOCITY_EXCEEDED` | `fraudguard.rules.velocity` |
+| `AmountSpikeRule` | Current transaction amount exceeds `3x` the average of at least `3` prior transactions for the actor wallet | 35 | `AMOUNT_SPIKE` | `fraudguard.rules.amount-spike` |
+
+The Redis-backed rules identify the actor wallet using the source wallet for transfers and withdrawals, and the destination wallet for top-ups. Reversal events and system wallets are excluded from these stateful checks.
+
 ### Decision Thresholds
 
 - **Score Calculation:** The engine sums the weights of all triggered rules and caps the final score at `[0, 100]`. Reason codes are deduplicated and sorted deterministically.
@@ -270,6 +275,16 @@ See [Rate-Limiting Algorithms](docs/ALGORITHMS.md) for algorithm comparisons, Re
 
 ---
 
+## F1 Scope Decisions
+
+The initial design considered two additional fraud checks:
+
+- **New destination wallet with a high transaction amount**
+- **Rapid in-then-out movement of funds**
+
+These checks were deliberately excluded from the final F1 implementation scope. They are not implemented or included in the active rule engine. The completed F1 rule set consists of the four rules listed in the Fraud Rules Matrix.
+
+---
 ## Scope
 
 FraudGuard currently uses configurable, deterministic rules to assign transaction risk scores and decisions. It does not currently implement machine-learning models, predictive analytics, or trained fraud-classification algorithms.
