@@ -2,7 +2,39 @@
 
 [![CI](https://github.com/JAY1196/fraudguard/actions/workflows/ci.yml/badge.svg)](https://github.com/JAY1196/fraudguard/actions/workflows/ci.yml)
 
-FraudGuard is a rule-based transaction fraud-risk scoring service designed for financial ledger and payment-platform applications (e.g., WalletLedger). It evaluates incoming transaction events using a pluggable Strategy Pattern rule engine, calculates deterministic risk scores, and returns automated decisions (`ALLOW`, `REVIEW`, `BLOCK`). The service also provides standardized RFC 9457 ProblemDetail error responses.
+<p align="center">
+  <strong>Rule-Based Transaction Fraud Detection Engine</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-21-orange?logo=openjdk" alt="Java 21"/>
+  <img src="https://img.shields.io/badge/Spring%20Boot-4.1.2-brightgreen?logo=springboot" alt="Spring Boot 4.1.2"/>
+  <img src="https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql" alt="PostgreSQL 17"/>
+  <img src="https://img.shields.io/badge/Redis-7-DC382D?logo=redis" alt="Redis 7"/>
+  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker" alt="Docker Compose"/>
+  <img src="https://img.shields.io/badge/Performance-k6-7D64FF?logo=k6" alt="k6"/>
+</p>
+
+FraudGuard is a backend fraud-risk evaluation service designed for financial ledger and payment-platform applications such as WalletLedger. It evaluates transaction events through a configurable Strategy Pattern rule engine, combining stateless and Redis-backed detection rules to generate deterministic risk scores and automated `ALLOW`, `REVIEW`, or `BLOCK` decisions.
+
+## Key Features
+
+- **Four configurable fraud detection rules** — High-value, unusual-hours, transaction velocity, and amount-spike detection.
+- **Redis-backed stateful detection** — Atomic sliding-window processing, event deduplication, and TTL-based cleanup.
+- **PostgreSQL persistence** — Durable risk decisions with Flyway-managed database migrations.
+- **Idempotent event processing** — SHA-256 request-hash validation and duplicate-event protection.
+- **API security** — API-key authentication and standardized RFC 9457 ProblemDetail responses.
+- **Decision history** — Cursor-based pagination for risk-decision retrieval.
+- **Performance engineering** — k6 throughput and latency benchmarks with preserved test evidence.
+
+## Navigation
+
+- [Architecture Overview](#architecture-overview)
+- [Fraud Rules Matrix](#fraud-rules-matrix)
+- [Quickstart](#quickstart)
+- [API Usage](#api-usage-curlexe-examples)
+- [Architecture Decision Records](#architecture-decision-records-adrs)
+- [Performance Benchmark](#latest-performance-benchmark--december-2-2026)
 
 ---
 
@@ -44,7 +76,6 @@ All rules implement the `FraudRule` strategy interface and are configured throug
 | :--- | :--- | :---: | :--- | :--- |
 | `HighAmountRule` | Transaction `amount_paise > 5,000,000` (₹50,000) | `50` | `HIGH_AMOUNT` | `fraudguard.rules.high-amount` |
 | `UnusualHoursHighAmountRule` | `amount_paise > 2,000,000` (₹20,000) between `23:00` and `05:00` in the configured timezone (`Asia/Kolkata`) | `40` | `UNUSUAL_HOURS_HIGH_AMOUNT` | `fraudguard.rules.unusual-hours` |
-
 | `VelocityRule` | More than `5` transactions by the actor wallet within a `300`-second sliding window | 40 | `VELOCITY_EXCEEDED` | `fraudguard.rules.velocity` |
 | `AmountSpikeRule` | Current transaction amount exceeds `3x` the average of at least `3` prior transactions for the actor wallet | 35 | `AMOUNT_SPIKE` | `fraudguard.rules.amount-spike` |
 
@@ -105,6 +136,7 @@ $env:FRAUDGUARD_API_KEY = "replace-with-a-long-random-secret"
 Use the same value in API requests. Do not commit real API keys or put production secrets in source control.
 
 The `.env` file is used by Docker Compose for infrastructure configuration. Spring Boot does not automatically load that file when launched directly with Maven, so export `FRAUDGUARD_API_KEY` into the application process environment.
+
 ### 3. Build & Run Application
 
 **Windows (PowerShell):**
