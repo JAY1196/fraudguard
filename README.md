@@ -32,6 +32,7 @@ flowchart TD
     Query --> Paging["Cursor-based Pagination"]
     Paging --> Persisted["PostgreSQL risk_decisions"]
     Persisted --> Query
+```
 
 ---
 
