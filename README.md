@@ -277,6 +277,26 @@ See [F1-D Performance Benchmark](docs/BENCHMARK.md) for k6 workload configuratio
 
 ---
 
+## Latest Performance Benchmark — December 2, 2026
+
+The latest F1-D wide-workload run used **20,000 wallets** with uniform wallet selection.
+
+| Measurement | Result |
+|---|---:|
+| Measured requests | 52,527 |
+| Throughput | 525.27 requests/second |
+| P50 latency | 21.02 ms |
+| P90 latency | 40.81 ms |
+| P95 latency | 45.76 ms |
+| P99 latency | 58.97 ms |
+| Checks passed / failed | 116,258 / 0 |
+| Measured HTTP failure rate | 0% |
+
+All seven configured benchmark thresholds passed. The run recorded zero unexpected 4xx responses, server 5xx responses, other statuses, duplicate assertion failures, and unknown measured decisions.
+
+The run-specific summary is preserved at [`k6/results-f1d-wide-20261202-3cb0811c443c442295c1a9d6faffad94-summary.json`](k6/results-f1d-wide-20261202-3cb0811c443c442295c1a9d6faffad94-summary.json). These are local test-environment measurements, not production capacity guarantees. See [the full benchmark methodology and limitations](docs/BENCHMARK.md).
+
+---
 ## F1 Scope Decisions
 
 The initial design considered two additional fraud checks:

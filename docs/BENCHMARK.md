@@ -1,4 +1,4 @@
-﻿# F1-D Performance Benchmark
+# F1-D Performance Benchmark
 
 ## 1. Purpose
 
@@ -90,14 +90,73 @@ The accompanying metadata records:
 
 The metadata identifies the benchmark commit as `a48cecd2f531e3f498fe44484f93de7a7fa673a1` on `feature/f1d-k6-latency`.
 
+### December 2, 2026 — 20,000-wallet wide workload
+
+Run ID: `f1d-wide-20261202-3cb0811c443c442295c1a9d6faffad94`
+
+The run used `WALLET_COUNT=20000` and `WALLET_DISTRIBUTION=wide`, selecting source wallets uniformly across the generated wallet pool. It targeted the local API at `http://127.0.0.1:8082`.
+
+Workload configuration:
+
+- 15-second warm-up with 5 virtual users
+- 100-second measured phase
+- Up to 25 virtual users during the measured phase
+- Two-stage ramp-up
+- 20,000 generated wallet IDs
+- Existing fresh-event, exact-replay, and changed-payload replay workload
+
+Measured results:
+
+| Metric | Result |
+|---|---:|
+| Measured HTTP requests | 52,527 |
+| Throughput | 525.27 requests/second |
+| P50 latency | 21.0193 ms |
+| P90 latency | 40.80878 ms |
+| P95 latency | 45.75694 ms |
+| P99 latency | 58.97448 ms |
+| Checks passed | 116,258 |
+| Checks failed | 0 |
+| Measured HTTP failure rate | 0% |
+| Measured unique event IDs | 41,516 |
+| Warm-up unique event IDs | 5,602 |
+| Total unique event IDs | 47,118 |
+
+All seven configured thresholds passed: checks, unexpected 4xx, server 5xx, other statuses, duplicate assertion failures, measured HTTP failure rate, and measured P95 latency.
+
+Measured decision counters cover successful fresh measured requests only:
+
+| Decision | Measured count |
+|---|---:|
+| ALLOW | 39,528 |
+| REVIEW | 894 |
+| BLOCK | 1,094 |
+| Unknown | 0 |
+
+The run also recorded 10,500 exact duplicate attempts and 511 changed-payload attempts, with all 511 mismatch attempts receiving the expected 422 response and zero duplicate assertion failures.
+
+Persistence verification after the run found 47,118 run-specific database rows with 47,118 distinct event IDs and zero incomplete decision rows. The overall `risk_decisions` table increased from 210,951 to 258,069 rows. Across all run records (warm-up and measured combined), the persisted decision counts were 45,009 ALLOW, 894 REVIEW, and 1,215 BLOCK.
+
+Infrastructure observations:
+
+| Measurement | Before run | After run |
+|---|---:|---:|
+| Redis memory | 1.39 MiB | 31.05 MiB |
+| Redis keys | 5 | 90,350 |
+| PostgreSQL container memory | 61.84 MiB | 172.9 MiB |
+| Redis container memory | 7.008 MiB | 38.76 MiB |
+
+The Redis baseline was captured after the separate one-request smoke test. Ten sampled Redis keys had positive TTLs after the benchmark; this sample does not establish the TTL of every key. No Redis data was flushed or manually deleted.
+
+The complete generated summary is preserved as `k6/results-f1d-wide-20261202-3cb0811c443c442295c1a9d6faffad94-summary.json`.
 ## 4. Interpretation and limitations
 
 - The saved runs demonstrate successful local workload execution and low measured P95 latency relative to the configured 500 ms threshold.
 - Results are specific to the recorded local environment, workload, and application configuration.
 - November threshold booleans are inconsistent with their underlying measurements and must not be presented as verified threshold failures or passes.
 - The December 21:42 run has valid console measurements but an unsuccessful custom summary-generation step.
-- The December 21:49 run is the cleanest complete benchmark record because both the workload and custom summary completed successfully.
-- These results do not establish production capacity, multi-instance scaling behavior, or performance with a larger wallet population.
+- The December 2 wide-workload run is the latest complete benchmark record; both the workload and custom summary completed successfully.
+- These local results do not establish production capacity or multi-instance scaling behavior. The December 2 run covers a 20,000-wallet workload, but does not establish production capacity at that scale.
 
 ## 5. Reproduction
 
@@ -107,6 +166,8 @@ From the repository root, start the required application and infrastructure serv
 $env:FRAUDGUARD_API_KEY = "<benchmark-api-key>"
 $env:RUN_ID = "manual-benchmark"
 k6 run .\k6\risk-evaluate.js
+```
+
 The benchmark script validates the API key and records a run-specific summary. Use a fresh run ID for each new execution so that generated test identifiers do not collide with earlier runs.
 
 ## 6. Evidence files
@@ -117,6 +178,7 @@ The saved benchmark evidence is retained in `k6/`:
 - December 1 console logs
 - December 1 benchmark metadata
 - December 1 successful custom summary JSON
+- December 2 20,000-wallet wide-workload summary JSON
 - `risk-evaluate.js`, the workload script
 
 Historical result files are retained as generated. Their contents have not been rewritten to conceal the reporting limitations described above.

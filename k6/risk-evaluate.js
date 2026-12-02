@@ -8,7 +8,16 @@ const RUN_ID = __ENV.RUN_ID || Date.now().toString(16);
 
 const WARMUP_DURATION = '15s';
 const MEASURED_DURATION_SECONDS = 100;
-const WALLET_COUNT = 200;
+const WALLET_COUNT = Number(__ENV.WALLET_COUNT || 200);
+const WALLET_DISTRIBUTION = __ENV.WALLET_DISTRIBUTION || 'hot';
+
+if (!Number.isSafeInteger(WALLET_COUNT) || WALLET_COUNT < 21 || WALLET_COUNT > 65536) {
+    throw new Error('WALLET_COUNT must be an integer between 21 and 65536');
+}
+
+if (!['hot', 'wide'].includes(WALLET_DISTRIBUTION)) {
+    throw new Error("WALLET_DISTRIBUTION must be 'hot' or 'wide'");
+}
 
 const measuredLatency = new Trend('measured_latency', true);
 const measuredRequests = new Counter('measured_requests');
@@ -23,6 +32,10 @@ const otherStatus = new Counter('other_status');
 const duplicateAssertionFailures = new Counter('duplicate_assertion_failures');
 const duplicateAttempts = new Counter('duplicate_attempts');
 const mismatchAttempts = new Counter('mismatch_attempts');
+const decisionAllow = new Counter('measured_decision_allow');
+const decisionReview = new Counter('measured_decision_review');
+const decisionBlock = new Counter('measured_decision_block');
+const decisionUnknown = new Counter('measured_decision_unknown');
 
 const runHex = RUN_ID.toLowerCase().replace(/[^0-9a-f]/g, '').slice(-8).padStart(8, '0');
 
@@ -83,9 +96,11 @@ function uuidV4() {
 }
 
 function createPayload() {
-    const walletIndex = Math.random() < 0.80
-        ? Math.floor(Math.random() * 20)
-        : 20 + Math.floor(Math.random() * (WALLET_COUNT - 20));
+    const walletIndex = WALLET_DISTRIBUTION === 'hot'
+        ? (Math.random() < 0.80
+            ? Math.floor(Math.random() * 20)
+            : 20 + Math.floor(Math.random() * (WALLET_COUNT - 20)))
+        : Math.floor(Math.random() * WALLET_COUNT);
     const source = walletPool[walletIndex];
     const destination = walletPool[(walletIndex + 1) % WALLET_COUNT];
 
@@ -162,6 +177,23 @@ function sendRequest(payload, phase, isNewEvent, expectedStatus = 200, originalR
         body = response.json();
     } catch (_) {
         // Non-JSON response is classified by HTTP status.
+    }
+
+    if (phase === 'measured' && expectedStatus === 200 &&
+        isNewEvent && response.status === 200) {
+        switch (body?.decision) {
+            case 'ALLOW':
+                decisionAllow.add(1);
+                break;
+            case 'REVIEW':
+                decisionReview.add(1);
+                break;
+            case 'BLOCK':
+                decisionBlock.add(1);
+                break;
+            default:
+                decisionUnknown.add(1);
+        }
     }
 
     const statusOk = response.status === expectedStatus;
@@ -317,7 +349,8 @@ export function handleSummary(data) {
     const report = {
         run_id: RUN_ID,
         base_url: BASE_URL,
-        wallet_ids: walletPool,
+        wallet_count: WALLET_COUNT,
+        wallet_distribution: WALLET_DISTRIBUTION,
         measured_duration_seconds: MEASURED_DURATION_SECONDS,
         overall_status: overallStatus,
         threshold_results: thresholdResults,
@@ -332,6 +365,12 @@ export function handleSummary(data) {
         measured_unique_event_ids: uniqueMeasured,
         warmup_unique_event_ids: uniqueWarmup,
         total_unique_event_ids_sent: uniqueMeasured + uniqueWarmup,
+        decision_counts: {
+            allow: value('measured_decision_allow'),
+            review: value('measured_decision_review'),
+            block: value('measured_decision_block'),
+            unknown: value('measured_decision_unknown'),
+        },
         expected_422: value('expected_422'),
         duplicate_attempts: duplicateCount,
         mismatch_attempts: mismatchCount,
